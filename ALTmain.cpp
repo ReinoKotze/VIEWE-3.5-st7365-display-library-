@@ -4,18 +4,10 @@
 extern "C" {
 
 volatile uint32_t lcd_last_refresh_ms;
-uint8_t screen_state=0;
-uint8_t screen_stateNUM=1;
 
 void setup()
 {
     Interrupts_StartTimers();
-    (void)ADS1115::Setup(&hi2c1);
-    (void)MCP2518FD::Setup(&hspi1); // Result available in MCP2518FD::setup_status.
-    HAL_Delay(5U);
-    CSP_QUADSPI_Init();
-    CSP_QSPI_EnableMemoryMappedMode();
-    if(SDRAM_InitSequence() != HAL_OK) Error_Handler();
     LCD_Init();
     lv_init();
     lv_tick_set_cb(HAL_GetTick);
@@ -23,126 +15,15 @@ void setup()
     ui_init();
 }
 
-void tasks()
+void tasks() ///aka void loop 
 {
-    LV_TIM_UPDATE();
+    LV_TIM_UPDATE(); /// non blocking Tearing effect input use
     NON_BLOCKING_VSYNC();
-    UI_Logic();
-    ADS1115::Service();
-    MCP2518FD::Service();
-
-
-
-
-
-
-
-
 ///////////////////////////
 }
 
 
-void UI_Logic()
-{
-    UP_Event();
-    DOWN_Event();
-
-    const bool upEvent = (UP_Event() == 1);
-    const bool downEvent = (DOWN_Event() == 1);
-/////////////
-
-    /*
-     * if (screen_state == 0) {
-    screen_state = screen_stateNUM;
-    } else {
-    screen_state = screen_state - 1;
-    }
-
-    condition ? value_if_true : value_if_false
-
-    this is absically how the code below works
-     */
-
-
-    if (upEvent) {
-        screen_state = (screen_state >= screen_stateNUM)
-            ? 0
-            : screen_state + 1;
-
-        UP_State = 0;
-    }
-
-    if (downEvent) {
-        screen_state = (screen_state == 0)
-            ? screen_stateNUM
-            : screen_state - 1;
-
-        DOWN_State = 0;
-    }
-
-////////////
-switch (screen_state)
-{
-case 0:
-
-    if (ui_Normal == nullptr) {
-        ui_Normal_screen_init();
-    }
-
-    if (lv_screen_active() != ui_Normal) {
-        lv_screen_load(ui_Normal);
-    }
-
-    if (ui_RAWsensor != nullptr) {
-        ui_RAWsensor_screen_destroy();
-    }
-
-    break;
-
-case 1:
-
-    if (ui_RAWsensor == nullptr) {
-        ui_RAWsensor_screen_init();
-    }
-
-    if (lv_screen_active() != ui_RAWsensor) {
-        lv_screen_load(ui_RAWsensor);
-    }
-
-    if (ui_Normal != nullptr) {
-        ui_Normal_screen_destroy();
-    }
-
-    RPM_UPDATE();
-    SPEED_UPDATE();
-    TEMP_VOLTAGE_UPDATE();
-    break;
-default:
-    break;
-}
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 void NON_BLOCKING_VSYNC()
-
 {
 
     static uint32_t last_refresh_ms;
@@ -157,9 +38,7 @@ void NON_BLOCKING_VSYNC()
         lcd_last_refresh_ms = last_refresh_ms - before;
         /* Wait for a fresh edge on the next iteration, without blocking. */
         (void)lv_port_disp_service();
-
     }
-
 }
 
 void LV_TIM_UPDATE()
@@ -176,6 +55,5 @@ void LV_TIM_UPDATE()
         lv_timer_handler();
     }
 }
-
 
 }
