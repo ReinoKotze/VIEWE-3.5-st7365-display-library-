@@ -26,26 +26,48 @@ pins to microcontroller (stm32h743iit) running fmc at 112MHz
 
 LCD_PIN=Controller_Pin
 
+
 TE     =PD3
+
 CS/NE1 =PC7
+
 WR/NWE =PD5
+
 RS/A0  =PF0
+
 RD/NOE =PD4
+
 RESET  =PD2
 
 FMC_D0=PD14
+
 FMC_D1=PD15	
+
 FMC_D2=PD0	
+
 FMC_D3=PD1	
+
 FMC_D4=PE7	
+
 FMC_D5=PE8	
+
 FMC_D6=PE9	
+
 FMC_D7=PE10	
+
 FMC_D8=PE11	
+
 FMC_D9=PE12	
+
 FMC_D10=PE13	
+
 FMC_D11=PE14	
+
 FMC_D12=PE15	
+
 FMC_D13=PD8	
+
 FMC_D14=PD9	
+
 FMC_D15=PD10	
+
