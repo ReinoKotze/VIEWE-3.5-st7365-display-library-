@@ -1,6 +1,7 @@
 # VIEWE-3.5-st7365-display-library-
 
-I am using a few special functions so I don't have any blocking delays in display rendering. Also i an using FMC and DMA to write to the display. I was able to get 59fps lvgl displayed refresh rate and 0% cpu usage (also on the lvgl metrics display)  
+I am using a few special functions so I don't have any blocking delays in display rendering. Also i an using FMC and DMA to write to the display. I was able to get 59fps lvgl displayed refresh rate and 0% cpu usage (also on the lvgl metrics display). The display part number is UEED035HV-RX40. 
+
 
 TEARING EFFECT 
 
